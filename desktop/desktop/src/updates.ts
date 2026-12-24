@@ -1,7 +1,7 @@
 import { app, ipcMain, net, shell, type BrowserWindow } from 'electron';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createWriteStream, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { chmod, copyFile, rename, rm } from 'node:fs/promises';
 import { once } from 'node:events';
 import { join } from 'node:path';
@@ -125,6 +125,7 @@ export function checkForUpdate(): Promise<void> {
       available = next;
       download = { state: 'idle' };
       push(snapshot());
+      if (app.isPackaged && installKind === 'nsis' && next?.asset) await startDownload();
     } catch {
       // Offline or rate-limited: try again at the next check.
     } finally {
@@ -145,6 +146,12 @@ async function startDownload(): Promise<void> {
   const update = available;
   const asset = update?.asset;
   if (!update || !asset || download.state === 'downloading') return;
+  if (!asset.sha256 || !asset.size || !/^[a-zA-Z0-9._-]+$/.test(asset.name) ||
+      !/^\d+\.\d+(?:\.\d+)?$/.test(update.version) ||
+      asset.url !== `https://github.com/${UPDATE_REPO}/releases/download/v${update.version}/${asset.name}`) {
+    setDownload({ state: 'failed', message: 'Missing or invalid Flash release verification data.' });
+    return;
+  }
   if (download.state === 'ready' && readyFile && existsSync(readyFile)) return;
 
   const controller = new AbortController();
@@ -202,7 +209,7 @@ function cancelDownload(): void {
 }
 
 /** Runs the downloaded installer for this kind of install. Returns false if there is nothing to install. */
-async function install(): Promise<boolean> {
+async function install(onExit = false): Promise<boolean> {
   const file = readyFile;
   if (download.state !== 'ready' || !file || !existsSync(file)) return false;
   // A development run isn't installed anywhere: show the file instead of installing over the real app.
@@ -212,9 +219,16 @@ async function install(): Promise<boolean> {
   }
   switch (installKind) {
     case 'nsis':
+      if (!available?.asset?.sha256 || createHash('sha256').update(readFileSync(file)).digest('hex') !== available.asset.sha256) {
+        setDownload({ state: 'failed', message: 'Flash installer verification failed.' });
+        return false;
+      }
+      readyFile = null;
       // What electron-updater passes: install silently as an update, then start the app again.
-      spawn(file, ['--updated', '/S', '--force-run'], { detached: true, stdio: 'ignore' }).unref();
-      app.quit();
+      spawn(file, ['--updated', '/S', ...(onExit ? [] : ['--force-run'])], { detached: true, stdio: 'ignore' })
+        .on('error', () => setDownload({ state: 'failed', message: 'Could not start the Flash installer.' }))
+        .unref();
+      if (!onExit) app.quit();
       return true;
     case 'dmg': {
       const error = await shell.openPath(file);
@@ -279,6 +293,9 @@ export function serveUpdates(window: () => BrowserWindow | null, fromPage: FromP
   } catch {
     // A file still held open; it's replaced by the next download.
   }
+  app.once('will-quit', () => {
+    if (app.isPackaged && installKind === 'nsis') void install(true).catch(() => false);
+  });
   setTimeout(() => void checkForUpdate(), FIRST_CHECK_DELAY_MS);
   setInterval(() => void checkForUpdate(), CHECK_INTERVAL_MS).unref();
 }

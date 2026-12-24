@@ -6808,6 +6808,15 @@ private fun UpdateDialogHost(
     onClose: () -> Unit,
 ) {
     val context = LocalContext.current
+    val progress by AppUpdateChecker.download.collectAsStateWithLifecycle()
+    var prompted by rememberSaveable(update.version) { mutableStateOf(false) }
+    LaunchedEffect(progress) {
+        val ready = progress as? AppUpdateChecker.DownloadState.Ready ?: return@LaunchedEffect
+        if (!prompted && (android.os.Build.VERSION.SDK_INT < 26 || context.packageManager.canRequestPackageInstalls())) {
+            prompted = true
+            AppUpdateChecker.installApk(context, ready.file)
+        }
+    }
     UpdateAvailableDialog(
         version = update.version,
         notes = update.notes,

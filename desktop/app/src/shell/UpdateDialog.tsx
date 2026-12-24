@@ -31,7 +31,7 @@ export function SoftwareUpdateHost() {
 }
 
 const INSTALL_HINT: Record<UpdateSnapshot['installKind'], string> = {
-  nsis: 'Flash will close, update and open again.',
+  nsis: 'Flash updates when you quit. Install Now restarts Flash immediately.',
   dmg: 'Flash will close and open the installer. Drag Flash into Applications to replace this version.',
   appimage: 'Flash will restart on the new version.',
   deb: 'Your package installer will open to finish the update.',
@@ -60,7 +60,7 @@ export function UpdateDialog({ snapshot, onClose }: { snapshot: UpdateSnapshot; 
       <DialogButton onClick={() => void updates?.cancel()}>Cancel</DialogButton>
     ) : download.state === 'ready' ? (
       <>
-        <DialogButton onClick={onClose}>Later</DialogButton>
+        <DialogButton onClick={onClose}>{snapshot.installKind === 'nsis' ? 'On exit' : 'Later'}</DialogButton>
         <DialogButton tone="primary" autoFocus onClick={() => void updates?.install()}>
           Install Now
         </DialogButton>

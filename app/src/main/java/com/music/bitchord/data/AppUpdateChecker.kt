@@ -130,11 +130,17 @@ object AppUpdateChecker {
             val release = candidate.release
             val url = release["html_url"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
             val asset = candidate.asset
+            if (!candidate.version.matches(Regex("[0-9]+([.][0-9]+){1,2}"))) return@runCatching
+            if (_download.value !is DownloadState.Idle) return@runCatching
             if (isNewer(candidate.version, BuildConfig.VERSION_NAME)) {
                 _available.value = UpdateInfo(
                     version = candidate.version,
                     releaseUrl = url,
-                    apkUrl = asset?.url,
+                    apkUrl = asset?.takeIf {
+                        it.sha256?.matches(Regex("[a-fA-F0-9]{64}")) == true &&
+                            (it.size ?: 0L) > 0L &&
+                            it.url == "https://github.com/JohnsonLeoPatrick/Flash/releases/download/v${candidate.version}/${it.name}"
+                    }?.url,
                     apkSha256 = asset?.sha256,
                     apkSize = asset?.size,
                     notes = release["body"]?.jsonPrimitive?.contentOrNull,

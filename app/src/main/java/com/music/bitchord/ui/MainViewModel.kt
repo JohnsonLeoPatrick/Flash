@@ -1678,7 +1678,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             // A leftover APK only means "Install Now" for the session that
             // downloaded it — see AppUpdateChecker.clearCache.
             AppUpdateChecker.clearCache(getApplication())
-            AppUpdateChecker.check()
+            while (true) {
+                AppUpdateChecker.check()
+                val update = AppUpdateChecker.available.value
+                if (update?.apkUrl != null && AppUpdateChecker.download.value is AppUpdateChecker.DownloadState.Idle) {
+                    AppUpdateChecker.startDownload(getApplication())
+                }
+                kotlinx.coroutines.delay(6L * 60 * 60 * 1000)
+            }
         }
     }
 
