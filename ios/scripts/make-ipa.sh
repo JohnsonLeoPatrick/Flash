@@ -35,7 +35,7 @@ codesign --force --sign - --timestamp=none --entitlements App/Config/BitChordSha
 codesign --force --sign - --timestamp=none --entitlements App/Config/BitChord.entitlements "$STAGED"
 
 mkdir -p build
-OUT="build/BitChord-$VERSION-$BUILD.ipa"
+OUT="build/Flash-$VERSION-$BUILD.ipa"
 rm -f "$OUT"
 (cd "$STAGE" && zip -qry - Payload) > "$OUT"
 echo "$OUT ($(du -h "$OUT" | cut -f1))"
