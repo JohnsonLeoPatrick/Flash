@@ -1,0 +1,37 @@
+{
+  "name": "Flash by Johnson",
+  "identifier": "io.github.johnsonleopatrick.flash.source",
+  "sourceURL": "https://raw.githubusercontent.com/JohnsonLeoPatrick/Flash/main/source.json",
+  "iconURL": "https://raw.githubusercontent.com/JohnsonLeoPatrick/Flash/main/ios/App/BitChord/Assets.xcassets/FlashIcon.appiconset/Flash.png",
+  "apps": [
+    {
+      "name": "Flash",
+      "bundleIdentifier": "io.github.johnsonleopatrick.flash",
+      "developerName": "Johnson",
+      "localizedDescription": "Flash for iPhone. Play music, follow synced lyrics and share replay cards.",
+      "iconURL": "https://raw.githubusercontent.com/JohnsonLeoPatrick/Flash/main/ios/App/BitChord/Assets.xcassets/FlashIcon.appiconset/Flash.png",
+      "versions": [
+        {
+          "version": "1.3",
+          "buildVersion": "10",
+          "date": "2026-12-24T11:01:20Z",
+          "downloadURL": "https://github.com/JohnsonLeoPatrick/Flash/releases/download/ios-v1.3-preview/Flash.ipa",
+          "size": 53060011,
+          "minOSVersion": "17.0",
+          "localizedDescription": "Flash for iPhone by Johnson • iOS 1.3 preview"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "Flash plays music from your library.",
+          "NSLocalNetworkUsageDescription": "Flash connects to SMB and WebDAV servers and Listen Together parties on your local network.",
+          "NSPhotoLibraryAddUsageDescription": "Flash saves your Replay poster to Photos."
+        }
+      }
+    }
+  ],
+  "news": []
+}
