@@ -1,0 +1,25 @@
+name: Flash iPhone
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -quiet -workspace BitChord.xcworkspace -scheme BitChord -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/Flash" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build
+          mkdir Payload
+          cp -R "$RUNNER_TEMP/Flash/Build/Products/Release-iphoneos/BitChord.app" Payload/Flash.app
+          plutil -p Payload/Flash.app/Info.plist | grep -E 'DisplayName|BundleIdentifier|MinimumOSVersion'
+          zip -qry Flash.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Flash-iOS
+          path: ios/Flash.ipa
