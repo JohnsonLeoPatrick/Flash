@@ -1,0 +1,38 @@
+name: Flash builds
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: touch local.properties && bash gradlew :app:assembleProdDebug --max-workers=2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android
+          path: app/build/outputs/apk/prod/debug/*.apk
+          if-no-files-found: error
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: desktop/package.json
+      - working-directory: desktop
+        run: pnpm install --frozen-lockfile
+      - working-directory: desktop
+        run: pnpm --filter @bitchord/desktop dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows
+          path: desktop/desktop/release/*.exe
+          if-no-files-found: error
