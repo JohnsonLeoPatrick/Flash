@@ -219,7 +219,7 @@
     <string name="cancel_all">Avbryt alla</string>
     <string name="language">Språk</string>
     <string name="app_language">Appspråk</string>
-    <string name="app_language_description">Välj språket som används av BitChord.</string>
+    <string name="app_language_description">Välj språket som används av Flash.</string>
     <string name="english">Engelska</string>
     <string name="spanish">Spanska</string>
     <string name="french">Franska</string>
@@ -455,7 +455,7 @@
     <string name="discord_presence_footer">Kortet uppdateras när spåret, positionen eller uppspelningsstatusen ändras. Det rensas när uppspelningen stoppas.</string>
     <string name="discord_show_audio_quality">Visa ljudkvalitet</string>
     <string name="discord_show_audio_quality_subtitle">Hi-Res, förlustfritt och Dolby-specifikationer på närvarokortet</string>
-    <string name="discord_sign_in_footer">Inloggning öppnar Discords inloggningssida. Inget skrivs in i BitChord.</string>
+    <string name="discord_sign_in_footer">Inloggning öppnar Discords inloggningssida. Inget skrivs in i Flash.</string>
     <string name="discord_token">Discord-token</string>
     <string name="discord_token_description">Klistra in din Discord-kontotoken. Den lagras krypterad på den här enheten och skickas endast till Discord.</string>
     <string name="discord_token_rejected">Discord avvisade den tokenen.</string>
