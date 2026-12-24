@@ -13,12 +13,9 @@ jobs:
           persist-credentials: false
       - working-directory: ios
         run: |
-          set -o pipefail
-          xcodebuild -quiet -workspace BitChord.xcworkspace -scheme BitChord -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/Flash" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build
-          mkdir Payload
-          cp -R "$RUNNER_TEMP/Flash/Build/Products/Release-iphoneos/BitChord.app" Payload/Flash.app
-          plutil -p Payload/Flash.app/Info.plist | grep -E 'DisplayName|BundleIdentifier|MinimumOSVersion'
-          zip -qry Flash.ipa Payload
+          chmod +x scripts/verify-ipa.sh
+          bash scripts/make-ipa.sh
+          cp build/*.ipa Flash.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: Flash-iOS
