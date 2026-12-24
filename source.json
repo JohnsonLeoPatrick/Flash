@@ -12,6 +12,15 @@
       "iconURL": "https://raw.githubusercontent.com/JohnsonLeoPatrick/Flash/main/ios/App/BitChord/Assets.xcassets/FlashIcon.appiconset/Flash.png",
       "versions": [
         {
+          "version": "1.3.1",
+          "buildVersion": "11",
+          "date": "2026-12-24T12:23:56Z",
+          "downloadURL": "https://github.com/JohnsonLeoPatrick/Flash/releases/download/ios-v1.3.1/Flash.ipa",
+          "size": 53063638,
+          "minOSVersion": "17.0",
+          "localizedDescription": "Flash for iPhone 1.3.1 • Playback recovery"
+        },
+        {
           "version": "1.3",
           "buildVersion": "10",
           "date": "2026-12-24T11:01:20Z",
