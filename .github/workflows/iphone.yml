@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   iphone:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.reuse && 'macos-latest' || 'xcode-27' }}
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
     steps:
@@ -27,6 +27,7 @@ jobs:
           path: original
       - working-directory: ios
         run: |
+          if [ "${{ inputs.reuse }}" = true ]; then unset DEVELOPER_DIR; fi
           chmod +x scripts/verify-ipa.sh
           for file in App/Config/*.entitlements; do plutil -convert xml1 "$file"; done
           if [ "${{ inputs.reuse }}" = true ]; then
