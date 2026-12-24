@@ -1,7 +1,7 @@
 {
   "name": "@bitchord/desktop",
   "private": true,
-  "version": "1.11.0",
+  "version": "0.2.0",
   "description": "Flash for Windows, macOS and Linux",
   "author": "Johnson",
   "homepage": "https://github.com/JohnsonLeoPatrick/Flash",

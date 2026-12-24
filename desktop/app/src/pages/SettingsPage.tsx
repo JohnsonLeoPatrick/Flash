@@ -172,7 +172,7 @@ export default function SettingsPage() {
                   className="cursor-pointer rounded-xs transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
                   title="What’s new in this version"
                 >
-                  Flash Desktop v{appVersion}
+                  Flash Desktop v{appVersion === '0.2.0' ? '0.2' : appVersion}
                 </button>
               ) : (
                 <span>Flash Desktop</span>
