@@ -747,6 +747,30 @@ final class PlaybackSourceFactory {
                     }
                 } catch {
                     TrackLog.w(PlaybackSourceFactory.logCategory, "resolving '\(song.title)' failed after \(TrackLog.ms(since: started))ms", error: error, about: song.videoId)
+                    try Task.checkCancellation()
+                    if let cache, sourceKey == nil {
+                        let copies = await cache.renditions(ofTrack: song.videoId)
+                        try Task.checkCancellation()
+                        if let key = PlaybackSourceFactory.cachedCopy(
+                            among: copies, videoId: song.videoId, pinned: pinned,
+                            wantsLossless: wanted.wantsLossless, atmosAllowed: atmos, offline: true
+                        ) {
+                            TrackLog.d(PlaybackSourceFactory.logCategory, "Using complete local copy after stream failure", about: song.videoId)
+                            playingKeys.set(key.rawValue, for: song.videoId, item: itemID, fromCache: true)
+                            facts.forget(itemID: itemID)
+                            let factory = self
+                            await MainActor.run {
+                                factory?.learnLoudness(of: song.videoId)
+                                factory?.onOpenedFromDisk?(itemID)
+                            }
+                            return (cache.makeAsset(for: key, source: nil), nil)
+                        }
+                    }
+                    if let failure = error as? StreamResolutionError,
+                       case .noPlayableStream(let detail) = failure,
+                       detail.contains("HTTP 400"), detail.contains("no usable format") {
+                        throw FlashStreamUnavailable()
+                    }
                     throw error
                 }
                 TrackLog.d(PlaybackSourceFactory.logCategory, "resolved '\(song.title)' in \(TrackLog.ms(since: started))ms: \(picked.origin) \(picked.format.summary)"

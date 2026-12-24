@@ -257,7 +257,19 @@ struct PlayerDeck: View {
                     withAnimation(NowPlayingMotion.collapse) { model.panes.openLyrics() }
                 }
             }
-            PlayerScrubberView(scrub: model.scrub, loading: player.isSwappingVersion, badge: PlayerQuality.badge(player: player, app: app))
+            if case .failed = player.pipelineStatus, let song = player.currentSong,
+               song.localUri == nil, BestPartStore.isYouTubeVideoID(song.videoId),
+               let link = DetailText.shareURL(videoId: song.videoId) {
+                Link(destination: link) {
+                    Label("Stream unavailable · Open YouTube Music", systemImage: "arrow.up.right.square")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .minimumScaleFactor(0.75)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+            } else {
+                PlayerScrubberView(scrub: model.scrub, loading: player.isSwappingVersion, badge: PlayerQuality.badge(player: player, app: app))
+            }
             Spacer().frame(height: (compact ? 0 : 8) + spread / 2)
             PlayerTransport(compact: compact)
             Spacer().frame(height: (compact ? 0 : 12) + spread / 2)

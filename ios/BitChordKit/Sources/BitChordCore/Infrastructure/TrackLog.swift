@@ -185,7 +185,7 @@ public final class TrackLog: @unchecked Sendable {
         let window = since.filter { $0.track == nil || $0.track == song.videoId }
         let elsewhere = since.count - window.count
 
-        var out = "BitChord log — \(song.title) — \(song.artist)\n"
+        var out = "Flash log — \(song.title) — \(song.artist)\n"
         out += "id=\(song.videoId) duration=\(song.durationText ?? "?") album=\(song.albumName ?? "?")\n"
         for line in context { out += DiagnosticLog.scrub(line) + "\n" }
         let windowStart = from.map(Self.clock) ?? "everything held"

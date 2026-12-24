@@ -84,7 +84,9 @@ extension AudioPlayerEngine {
 
     private func recordFailure(item: PlayableItem, error: Error, at position: TimeInterval) {
         let verdict = RecoveryLedger.permanentVerdict(in: error)
-        let decision = recovery.recordFailure(itemID: item.id, verdict: verdict)
+        let decision: RecoveryDecision = error is FlashStreamUnavailable
+            ? .giveUp(skipReason: nil, attempt: 1)
+            : recovery.recordFailure(itemID: item.id, verdict: verdict)
         let message = "Playback failed: \(verdict ?? Self.describe(error))"
         switch decision {
         case .retry(let attempt):

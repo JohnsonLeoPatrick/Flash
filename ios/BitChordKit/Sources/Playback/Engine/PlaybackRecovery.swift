@@ -14,6 +14,12 @@ public protocol PermanentPlaybackError: Error {
     var verdict: String { get }
 }
 
+/// The provider has no usable format. Keep the selection for an explicit retry.
+public struct FlashStreamUnavailable: LocalizedError, Sendable {
+    public init() {}
+    public var errorDescription: String? { "Stream unavailable. Try again later." }
+}
+
 /// A failure the engine reports, and what it did about it.
 public struct PlaybackError: Error, Hashable, Sendable, CustomStringConvertible {
     public var itemID: String
