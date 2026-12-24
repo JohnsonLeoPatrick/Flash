@@ -406,6 +406,13 @@ final class PlayerController {
         playNow()
     }
 
+    func playLinkedFile(for id: String) {
+        guard let song = currentSong, song.videoId == id, sources.savedFile(song) != nil else { return }
+        sources.clearRendition(for: song)
+        currentStream = nil
+        engine.load(sources.item(for: song), startingAt: 0, playWhenReady: true)
+    }
+
     private func playNow() {
         guard currentSong != nil else { return }
         if engine.currentItem == nil, let song = currentSong {

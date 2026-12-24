@@ -4,6 +4,8 @@ import PlaybackPolicy
 import PlaybackQueue
 import SwiftUI
 import UIKit
+import Downloads
+import UniformTypeIdentifiers
 
 // The pieces both layouts of the player share: the "Playing from" strip, the credits with the like
 // and menu discs, the menu itself, and the deck of controls under the artwork.
@@ -260,13 +262,7 @@ struct PlayerDeck: View {
             if case .failed = player.pipelineStatus, let song = player.currentSong,
                song.localUri == nil, BestPartStore.isYouTubeVideoID(song.videoId),
                let link = DetailText.shareURL(videoId: song.videoId) {
-                Link(destination: link) {
-                    Label("Stream unavailable · Open YouTube Music", systemImage: "arrow.up.right.square")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .minimumScaleFactor(0.75)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
+                FlashPlaybackFallback(song: song, link: link)
             } else {
                 PlayerScrubberView(scrub: model.scrub, loading: player.isSwappingVersion, badge: PlayerQuality.badge(player: player, app: app))
             }
@@ -396,4 +392,80 @@ enum NowPlayingMotion {
     /// The sleeve collapsing into the header and back: one 420 ms curve for both panels.
     static let collapseDuration = 0.42
     static let collapse = Animation.timingCurve(0.4, 0, 0.2, 1, duration: collapseDuration)
+}
+
+private struct FlashPlaybackFallback: View {
+    let song: Song
+    let link: URL
+    @Environment(AppModel.self) private var app
+    @Environment(PlayerController.self) private var player
+    @State private var choosing = false
+    @State private var importing = false
+    @State private var files: [Song] = []
+    @State private var query = ""
+    @State private var problem = ""
+
+    var body: some View {
+        HStack(spacing: 20) {
+            Button("Use my file") { choosing = true }
+            Link("YouTube Music ↗", destination: link)
+        }
+        .font(.subheadline.weight(.semibold))
+        .tint(.white)
+        .frame(minHeight: 44)
+        .sheet(isPresented: $choosing) {
+            NavigationStack {
+                List {
+                    Section {
+                        Button("Import audio from Files") { importing = true }
+                    } header: {
+                        Text(song.title)
+                    } footer: {
+                        Text("Flash will use the selected audio for this song. You can unlink it from the song menu.")
+                    }
+                    if !problem.isEmpty { Text(problem).foregroundStyle(.red) }
+                    Section("Imported audio") {
+                        ForEach(files.filter { query.isEmpty || ($0.title + " " + $0.artist).localizedCaseInsensitiveContains(query) }, id: \.videoId) { file in
+                            Button { select(file) } label: {
+                                VStack(alignment: .leading) {
+                                    Text(file.title)
+                                    Text(file.artist).font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+                }
+                .navigationTitle("Use my file")
+                .navigationBarTitleDisplayMode(.inline)
+                .searchable(text: $query)
+                .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { choosing = false } } }
+                .task {
+                    let songs = await app.downloadLibrary.listSongs()
+                    files = songs.filter { app.downloadLibrary.records[$0.videoId]?.origin == .imported }
+                }
+                .fileImporter(isPresented: $importing, allowedContentTypes: [.audio], allowsMultipleSelection: false) { result in
+                    guard case .success(let urls) = result else { return }
+                    Task { @MainActor in
+                        let outcome = await DownloadsContext.shared(for: app).service.importFiles(at: urls)
+                        if let file = outcome.imported.first { select(file) }
+                        else { problem = outcome.skipped.first?.reason ?? "Could not import this file." }
+                    }
+                }
+            }
+            .tint(.accentColor)
+        }
+        .id(song.videoId)
+    }
+
+    private func select(_ file: Song) {
+        guard player.currentSong?.videoId == song.videoId,
+              app.downloadLibrary.records[file.videoId]?.origin == .imported,
+              app.downloadLibrary.savedFileURL(for: file.videoId) != nil else {
+            problem = "The song changed or the file is missing."
+            return
+        }
+        app.linkImport(file.videoId, to: song.videoId)
+        choosing = false
+        player.playLinkedFile(for: song.videoId)
+    }
 }

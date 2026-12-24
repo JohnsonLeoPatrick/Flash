@@ -579,7 +579,21 @@ final class AppModel {
 
     // MARK: - Files and shares behind rows
 
+    func linkedImport(for id: String) -> String? {
+        guard let local = UserDefaults.standard.string(forKey: "flash.local." + id),
+              downloadLibrary.records[local]?.origin == .imported else { return nil }
+        return local
+    }
+
+    func linkImport(_ local: String?, to id: String) {
+        UserDefaults.standard.set(local, forKey: "flash.local." + id)
+    }
+
     private func savedFile(for song: Song) -> SavedAudioFile? {
+        if let local = linkedImport(for: song.videoId),
+           let url = downloadLibrary.savedFileURL(for: local) {
+            return SavedAudioFile(url: url, isYouTubeOrigin: false)
+        }
         let library = downloadLibrary
         guard let url = library.savedFileURL(for: song.videoId) else { return nil }
         let record = library.records[song.videoId]

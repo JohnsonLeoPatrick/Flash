@@ -173,6 +173,12 @@ struct SongActionsSheet: View {
                 model.router.present(.lyricsOffset)
             }
         }
+        if model.linkedImport(for: song.videoId) != nil {
+            SheetActionRow(symbol: "link.badge.minus", label: "Unlink my file", accent: palette.accentColor, identifier: "songActions.unlink") {
+                model.linkImport(nil, to: song.videoId)
+                close()
+            }
+        }
         if !isOffline, !song.videoId.isEmpty, let url = DetailText.shareURL(videoId: song.videoId) {
             ShareLink(item: url, subject: Text(song.title)) {
                 SheetActionRowLabel(symbol: AppSymbol.share, label: L10n.share, accent: palette.accentColor)
