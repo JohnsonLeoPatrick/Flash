@@ -196,15 +196,15 @@ interface DesktopApi {
     root(): Promise<string>;
   };
   downloads?: {
-    /** Saves into Music/BitChord/songs; the full path, or null when refused. */
+    /** Saves into Music/Flash/songs; the full path, or null when refused. */
     save(name: string, extension: string, bytes: Uint8Array): Promise<string | null>;
-    /** Saves lyrics (`.ttml` or `.lrc`) into Music/BitChord/lyrics; the full path, or null when refused. */
+    /** Saves lyrics (`.ttml` or `.lrc`) into Music/Flash/lyrics; the full path, or null when refused. */
     saveLyrics?(name: string, extension: 'ttml' | 'lrc', content: string): Promise<string | null>;
-    /** Reads sidecar lyrics (`.ttml` or `.lrc`) saved in Music/BitChord/lyrics for a downloaded track path. */
+    /** Reads sidecar lyrics (`.ttml` or `.lrc`) saved in Music/Flash/lyrics for a downloaded track path. */
     readLyrics?(path: string): Promise<{ ext: 'ttml' | 'lrc'; content: string } | null>;
-    /** Saves animated cover art (`.mp4` / `.ts`) into Music/BitChord/thumbnails; the full path, or null when refused. */
+    /** Saves animated cover art (`.mp4` / `.ts`) into Music/Flash/thumbnails; the full path, or null when refused. */
     saveAnimatedArt?(name: string, extension: string, bytes: Uint8Array): Promise<string | null>;
-    /** Looks up saved animated art in Music/BitChord/thumbnails by song path, album, or title/artist. */
+    /** Looks up saved animated art in Music/Flash/thumbnails by song path, album, or title/artist. */
     findAnimatedArt?(query: {
       songPath?: string | null;
       title?: string | null;
@@ -213,7 +213,7 @@ interface DesktopApi {
     }): Promise<{ fileName: string; ext: string; url: string } | null>;
     /** Whether a saved song file still exists on disk. */
     exists?(path: string): Promise<boolean>;
-    /** Lists saved songs on disk inside Music/BitChord/songs. */
+    /** Lists saved songs on disk inside Music/Flash/songs. */
     list?(): Promise<ListedDownloadFile[]>;
     /** Removes a saved song file (and matching sidecar lyrics) from disk. */
     remove?(path: string): Promise<boolean>;
@@ -323,7 +323,7 @@ if (desktop?.deviceHeading) {
   void warmDesktopLogHeading(desktop);
 }
 
-/** Returns `[BITCHORD DESKTOP ...]` for copied logs on desktop, or null in plain web browsers. */
+/** Returns `[FLASH DESKTOP ...]` for copied logs on desktop, or null in plain web browsers. */
 export function getDesktopLogHeading(api: DesktopApi | null = desktop): string | null {
   if (!api) return null;
   if (cachedDeviceHeading?.api === api) return cachedDeviceHeading.heading;
@@ -335,7 +335,7 @@ export function getDesktopLogHeading(api: DesktopApi | null = desktop): string |
         : api.platform === 'linux'
           ? 'Linux'
           : api.platform;
-  return `[BITCHORD DESKTOP ${os}]`;
+  return `[FLASH DESKTOP ${os}]`;
 }
 
 /** Resets cached heading; intended for unit tests. */

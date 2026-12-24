@@ -30,7 +30,7 @@ import com.music.bitchord.ui.tv.theme.TvGlass
 import com.music.bitchord.ui.tv.theme.TvType
 
 /**
- * A new BitChord TV release is out: download its APK and hand it to the system
+ * A new Flash TV release is out: download its APK and hand it to the system
  * installer without leaving the app, as the phone's update sheet does.
  *
  * Closing the alert mid-download only hides it — the download keeps going, and

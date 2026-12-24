@@ -83,11 +83,11 @@ describe('playbackStore', () => {
     expect(disk.positionSec).toBe(42);
   });
 
-  it('falls back to userData/config/playback.json when Music/BitChord/config cannot be created', async () => {
+  it('falls back to userData/config/playback.json when Music/Flash/config cannot be created', async () => {
     const { writeFileSync } = await import('node:fs');
     const { mkdirSync } = await import('node:fs');
     mkdirSync(join(musicDir, 'Flash'), { recursive: true });
-    // Block Music/BitChord/config with a file so primary write fails.
+    // Block Music/Flash/config with a file so primary write fails.
     writeFileSync(join(musicDir, 'Flash', 'config'), 'blocked');
 
     vi.resetModules();

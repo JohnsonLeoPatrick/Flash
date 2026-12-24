@@ -44,7 +44,7 @@ function configPaths(fileName: string): string[] {
   return primary === fallback ? [primary] : [primary, fallback];
 }
 
-/** Reads [fileName] from `Music/BitChord/config` or the `userData/config` fallback, picking the newer copy. */
+/** Reads [fileName] from `Music/Flash/config` or the `userData/config` fallback, picking the newer copy. */
 export function readConfigJson(fileName: string): unknown {
   let newest: { mtimeMs: number; value: unknown } | undefined;
   for (const file of configPaths(fileName)) {
@@ -60,7 +60,7 @@ export function readConfigJson(fileName: string): unknown {
 }
 
 /**
- * Writes [data] as JSON to `Music/BitChord/config/[fileName]`, falling back to
+ * Writes [data] as JSON to `Music/Flash/config/[fileName]`, falling back to
  * `userData/config/[fileName]` when the Music folder is blocked (e.g. Windows
  * Controlled Folder Access). Logs instead of throwing into timer callbacks.
  */

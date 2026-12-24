@@ -480,7 +480,7 @@ export class YouTubeEngine {
             trackLog.w(`local file playback failed (${describe(error)}); falling back to stream`, videoId);
           }
         } else if (videoId.startsWith('disk:')) {
-          throw new UnplayableError('Downloaded file is missing from Music/BitChord/songs');
+          throw new UnplayableError('Downloaded file is missing from Music/Flash/songs');
         }
       }
 

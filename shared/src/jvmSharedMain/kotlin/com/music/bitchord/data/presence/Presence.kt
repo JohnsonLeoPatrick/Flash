@@ -47,7 +47,7 @@ class Presence(
     @Volatile private var intervalSec = DEFAULT_INTERVAL_SEC
 
     init {
-        if (enabled) {
+        if (enabled && endpoint.isNotBlank()) {
             CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
                 // collectLatest: a change of state cancels whatever the last one was
                 // still doing, so a close cancels the ping loop and a quick reopen
@@ -77,7 +77,7 @@ class Presence(
      * on the calling thread, giving up after two seconds.
      */
     fun closeBlocking() {
-        if (!enabled) return
+        if (!enabled || endpoint.isBlank()) return
         open.value = false
         if (announced) send(open = false, timeoutSec = 2)
     }
@@ -119,7 +119,7 @@ class Presence(
     }
 
     companion object {
-        const val ENDPOINT = "https://api.bitchord.kushagrasingh.in/api/presence"
+        const val ENDPOINT = ""
         private const val TAG = "Presence"
         private const val DEFAULT_INTERVAL_SEC = 300
         private const val MIN_INTERVAL_SEC = 60

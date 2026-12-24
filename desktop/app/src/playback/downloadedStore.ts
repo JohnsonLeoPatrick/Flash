@@ -111,7 +111,7 @@ export function setDownloadedEntry(videoId: string, path: string | null, entryMe
   });
 }
 
-/** Custom scheme URL served directly from `Music/BitChord/songs` by the desktop main process. */
+/** Custom scheme URL served directly from `Music/Flash/songs` by the desktop main process. */
 export function localDownloadUrlForPath(savedPath: string): string {
   const fileName = savedPath.split(/[/\\]/).pop() ?? savedPath;
   return `bitchord-local://track/${encodeURIComponent(fileName)}`;

@@ -1,4 +1,6 @@
-﻿# Flash
+﻿# Flash by Johnson
+
+![Flash icon](app/src/main/res/mipmap-xhdpi/ic_launcher.png)
 
 Music player for Android and Windows. [Downloads](https://github.com/JohnsonLeoPatrick/Flash/releases)
 

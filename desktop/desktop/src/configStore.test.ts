@@ -41,7 +41,7 @@ afterEach(() => {
 });
 
 describe('configStore', () => {
-  it('writes settings to Music/BitChord/config/settings.json on flush', async () => {
+  it('writes settings to Music/Flash/config/settings.json on flush', async () => {
     const { configFlush, configGet, configSet } = await import('./configStore');
     configSet({ theme: 'dark', volume: 0.8 });
     configFlush();

@@ -78,12 +78,12 @@ export function formatDeviceLabel({
   return release ? `${platform}-${release}` : platform;
 }
 
-/** Formats the `[BITCHORD DESKTOP ...]` header prepended to copied debug logs. */
+/** Formats the `[FLASH DESKTOP ...]` header prepended to copied debug logs. */
 export function formatDesktopLogHeading(appVersion: string, input: DeviceLabelInput = {}): string {
   const arch = input.arch ?? process.arch;
   const label = formatDeviceLabel(input);
   const parts = [label, ...(appVersion ? [`v${appVersion}`] : []), ...(arch ? [arch] : [])];
-  return `[BITCHORD DESKTOP ${parts.join(' | ')}]`;
+  return `[FLASH DESKTOP ${parts.join(' | ')}]`;
 }
 
 /** Detects the current desktop machine's log heading once in the Electron main process. */

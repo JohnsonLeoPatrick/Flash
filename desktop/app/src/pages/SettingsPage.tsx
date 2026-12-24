@@ -60,13 +60,11 @@ function ConnectLinkRow() {
 }
 
 const DESKTOP_DETAIL = desktop?.platform === 'darwin' ? 'Menu bar' : 'System tray';
-const DEVELOPER_HREF = 'https://github.com/kushagrasinghx';
-const DESKTOP_DEVELOPER_HREF = 'https://github.com/JohnsonLeoPatrick/Flash/graphs/contributors';
 const COLOPHON_LINKS = [
+  { label: 'Flash by Johnson', href: 'https://github.com/JohnsonLeoPatrick' },
   { label: 'GitHub', href: 'https://github.com/JohnsonLeoPatrick/Flash' },
-  { label: 'Developer', href: desktop || config.desktop ? DESKTOP_DEVELOPER_HREF : DEVELOPER_HREF },
-  { label: 'Discord', href: 'https://discord.gg/pDdKfrdHY6' },
-  { label: 'Website', href: 'https://bitchord.kushagrasingh.in/' },
+  { label: 'Downloads', href: 'https://github.com/JohnsonLeoPatrick/Flash/releases' },
+  { label: 'License', href: 'https://github.com/JohnsonLeoPatrick/Flash/blob/main/LICENSE' },
 ] as const;
 
 /** Main settings page, mirroring the Android SettingsSheet layout. */
@@ -197,7 +195,7 @@ export default function SettingsPage() {
                 </a>
               ))}
             </p>
-            <p>~YouTube Music &amp; Listen Together Backend</p>
+
           </footer>
         )}
       </div>

@@ -3,7 +3,7 @@
 # .github/workflows/desktop.yml, one runner per OS.
 appId: io.github.johnsonleopatrick.flash.desktop
 productName: Flash
-copyright: Copyright © Kushagra Singh
+copyright: Copyright © Kushagra Singh and contributors. Flash modifications by Johnson
 directories:
   output: release
   buildResources: build

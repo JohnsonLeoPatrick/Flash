@@ -91,7 +91,7 @@ object AppUpdateChecker {
     private fun latestReleaseUrl(repo: String) = "${releasesUrl(repo)}/latest"
     /** Newest first; how far back the TV app looks for the last release that shipped it. */
     private fun recentReleasesUrl(repo: String) = "${releasesUrl(repo)}?per_page=30"
-    private const val TV_APK_PREFIX = "BitChordTV-"
+    private const val TV_APK_PREFIX = "FlashTV-"
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -184,7 +184,7 @@ object AppUpdateChecker {
      * A release only carries the TV app when the TV app changed, so the latest
      * release says nothing about it. This takes the highest-versioned TV APK
      * among the recent releases instead, reading the version off the file's
-     * name (`BitChordTV-v1.11.apk`) rather than the release's tag, so an older
+     * name (`FlashTV-v1.11.apk`) rather than the release's tag, so an older
      * TV build attached to a newer release is not offered as that newer one.
      * Null when none of them has a TV APK for this device.
      */
@@ -234,8 +234,8 @@ object AppUpdateChecker {
      * One release carries the phone app and the TV app, each as a universal
      * APK plus per-ABI splits:
      *
-     *     BitChord-v1.8.apk     BitChord-v1.8_arm64-v8a.apk     ...
-     *     BitChordTV-v1.8.apk   BitChordTV-v1.8_arm64-v8a.apk   ...
+     *     Flash-v1.8.apk     Flash-v1.8_arm64-v8a.apk     ...
+     *     FlashTV-v1.8.apk   FlashTV-v1.8_arm64-v8a.apk   ...
      *
      * so this app's APKs are the ones named with its own
      * [BuildConfig.UPDATE_APK_PREFIX] — "Flash-" never matches a TV file,
@@ -315,7 +315,7 @@ object AppUpdateChecker {
         _download.value = DownloadState.Downloading(0f)
 
         val dir = File(context.cacheDir, CACHE_SUBDIR).apply { mkdirs() }
-        val target = File(dir, "bitchord-${info.version}.apk")
+        val target = File(dir, "Flash-${info.version}.apk")
         val partial = File(dir, target.name + PARTIAL_SUFFIX)
         // Drop anything that isn't this version's partial download.
         dir.listFiles()?.forEach { if (it != partial) it.delete() }

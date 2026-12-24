@@ -7,8 +7,8 @@ import { ensureAppFolders } from './appPaths';
 import { readEmbeddedCover, readMediaTags, type EmbeddedCover, type MediaFileTags } from './mediaTags';
 
 /**
- * Saved songs land in `Music/BitChord/songs` and matching lyrics land in
- * `Music/BitChord/lyrics`. The page sends a name and bytes/text; filenames are
+ * Saved songs land in `Music/Flash/songs` and matching lyrics land in
+ * `Music/Flash/lyrics`. The page sends a name and bytes/text; filenames are
  * sanitised here and only files inside those folders can be revealed.
  */
 const MAX_BYTES = 1024 * 1024 * 1024;

@@ -166,7 +166,7 @@ describe('desktop downloads storage', () => {
     expect(traversal.status).toBe(404);
   });
 
-  it('reads saved sidecar lyrics (preferring .ttml then .lrc) safely from Music/BitChord/lyrics', async () => {
+  it('reads saved sidecar lyrics (preferring .ttml then .lrc) safely from Music/Flash/lyrics', async () => {
     const songPath = await saveDownload('Offline Track', 'm4a', new Uint8Array([1, 2, 3, 4]));
     expect(await readLyrics(songPath)).toBeNull();
 

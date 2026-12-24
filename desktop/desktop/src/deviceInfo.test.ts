@@ -39,9 +39,9 @@ describe('desktop deviceInfo log heading formatting', () => {
     ).toBe('Linux-6.8.0');
   });
 
-  it('formats the full [BITCHORD DESKTOP ...] log heading', () => {
+  it('formats the full [FLASH DESKTOP ...] log heading', () => {
     expect(
       formatDesktopLogHeading('1.11.0', { platform: 'win32', release: '10.0.26300', arch: 'x64' }),
-    ).toBe('[BITCHORD DESKTOP Windows-11 (26300) | v1.11.0 | x64]');
+    ).toBe('[FLASH DESKTOP Windows-11 (26300) | v1.11.0 | x64]');
   });
 });

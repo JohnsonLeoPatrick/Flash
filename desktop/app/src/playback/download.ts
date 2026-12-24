@@ -42,8 +42,8 @@ export {
 
 /**
  * Saving a song for offline (the phone's Download row). On the desktop app,
- * songs land in `Music/BitChord/songs` and matching active-provider lyrics
- * land in `Music/BitChord/lyrics` (`.ttml` or `.lrc`); in a browser, the file
+ * songs land in `Music/Flash/songs` and matching active-provider lyrics
+ * land in `Music/Flash/lyrics` (`.ttml` or `.lrc`); in a browser, the file
  * goes to its downloads.
  *
  * Quality:
@@ -198,7 +198,7 @@ export async function removeAlbumDownloads(albumTitle: string, tracks: Track[]):
   );
 }
 
-/** Reconciles the Downloads store against actual audio files stored in `Music/BitChord/songs`. */
+/** Reconciles the Downloads store against actual audio files stored in `Music/Flash/songs`. */
 export async function syncDownloadsWithDisk(): Promise<void> {
   const list = desktop?.downloads?.list;
   if (!list) return;
